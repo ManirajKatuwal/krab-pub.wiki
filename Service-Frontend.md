@@ -2,7 +2,7 @@
 
 ## Role
 
-[`service_frontend/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_frontend/src/main.rs) serves SSR pages, island hydration bootstrapping, API endpoints, and cache middleware.
+[`service_frontend/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend/src/main.rs) serves SSR pages, island hydration bootstrapping, API endpoints, and cache middleware.
 
 ## Responsibilities
 
@@ -30,7 +30,7 @@ Application routes include:
 
 - `CacheAuthority::Isr` for selected page routes
 - `CacheAuthority::Distributed` for selected API/static payload routes
-- separation implemented in [`cache_authority()`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_frontend/src/main.rs)
+- separation implemented in [`cache_authority()`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend/src/main.rs)
 
 Behavioral contract:
 
@@ -53,5 +53,5 @@ When adding/changing routes:
 
 ## Related references
 
-- [12_client_hydration.md](Client-Hydration)
-- [21_ci_cd_and_governance.md](CI-CD-and-Governance)
+- [Client Hydration](Client-Hydration)
+- [CI/CD and Governance](CI-CD-and-Governance)

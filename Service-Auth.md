@@ -2,7 +2,7 @@
 
 ## Role
 
-[`service_auth/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_auth/src/main.rs) provides authentication and token lifecycle endpoints.
+[`service_auth/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_auth/src/main.rs) provides authentication and token lifecycle endpoints.
 
 ## API surface
 
@@ -41,7 +41,7 @@ Versioned auth routes (`/api/v1`):
 - JWT key material / key-ring controls
 - login bootstrap credential sources (`*_FILE`/vault variants)
 
-Use [`docs/security.md`](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/security.md) and [`.env.example`](https://github.com/ManirajKatuwal/krab/blob/main/.env.example) as canonical value references.
+Use [`docs/security.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/security.md) and [`.env.example`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.env.example) as canonical value references.
 
 ## Operational notes
 
@@ -50,5 +50,5 @@ Use [`docs/security.md`](https://github.com/ManirajKatuwal/krab/blob/main/docs/r
 
 ## Related references
 
-- [`docs/security.md`](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/security.md)
-- [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab/blob/main/RELEASE_POLICY.md)
+- [`docs/security.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/security.md)
+- [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/RELEASE_POLICY.md)

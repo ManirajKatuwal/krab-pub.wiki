@@ -1,8 +1,8 @@
 # Krab Developer Wiki
 
-Welcome to the internal developer wiki for day-to-day engineering work on **Krab**, a full-stack Rust web framework: server-side rendering with island hydration (WASM), built-in multi-service composition, and production-oriented operational governance.
+Welcome to the developer wiki for **Krab**, a full-stack Rust web framework: server-side rendering with island hydration (WASM), built-in multi-service composition, and production-oriented operational governance.
 
-> This wiki is maintainer-facing. Public behaviour is documented in [docs/](https://github.com/ManirajKatuwal/krab/blob/main/docs/README.md) — if something here matters to framework users, it belongs there, not here.
+> This wiki is the internals-and-operations companion to the main documentation. Task-oriented guides and reference material live in [docs/](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/README.md) — that is the authoritative source for public behaviour.
 
 ## Recommended reading order
 
@@ -56,14 +56,14 @@ Welcome to the internal developer wiki for day-to-day engineering work on **Krab
 
 ## Key modules
 
-- Core framework: [krab_core](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/lib.rs)
-- Client runtime: [krab_client](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs)
-- Macros: [krab_macros](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_macros/src/lib.rs)
-- Orchestrator: [krab_orchestrator](https://github.com/ManirajKatuwal/krab/blob/main/crates/tooling/krab_orchestrator/src/main.rs)
+- Core framework: [krab_core](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/lib.rs)
+- Client runtime: [krab_client](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs)
+- Macros: [krab_macros](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_macros/src/lib.rs)
+- Orchestrator: [krab_orchestrator](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/tooling/krab_orchestrator/src/main.rs)
 
 ## Canonical references
 
-- API reference: [docs/reference/api.md](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/api.md)
-- Security model: [docs/reference/security.md](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/security.md)
-- Database guide: [docs/reference/database.md](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/database.md)
-- Deployment guide: [docs/reference/deployment.md](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/deployment.md)
+- API reference: [docs/reference/api.md](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/api.md)
+- Security model: [docs/reference/security.md](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/security.md)
+- Database guide: [docs/reference/database.md](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/database.md)
+- Deployment guide: [docs/reference/deployment.md](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/deployment.md)

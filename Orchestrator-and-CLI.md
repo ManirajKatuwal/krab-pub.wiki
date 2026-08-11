@@ -2,11 +2,11 @@
 
 ## Orchestrator (`krab_orchestrator`)
 
-Main file: [`krab_orchestrator/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/tooling/krab_orchestrator/src/main.rs)
+Main file: [`krab_orchestrator/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/tooling/krab_orchestrator/src/main.rs)
 
 ### Responsibilities
 
-- Load [`krab.toml`](https://github.com/ManirajKatuwal/krab/blob/main/krab.toml)
+- Load [`krab.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/krab.toml)
 - Resolve startup order from dependencies
 - Spawn and supervise services
 - Restart on failure using configured policy
@@ -22,7 +22,7 @@ Main file: [`krab_orchestrator/src/main.rs`](https://github.com/ManirajKatuwal/k
 
 ### Policy layering
 
-Service policy can come from legacy flat fields or nested policy blocks in [`krab.toml`](https://github.com/ManirajKatuwal/krab/blob/main/krab.toml). Effective getters in orchestrator normalize both forms.
+Service policy can come from legacy flat fields or nested policy blocks in [`krab.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/krab.toml). Effective getters in orchestrator normalize both forms.
 
 ### Config schema highlights
 
@@ -34,7 +34,7 @@ Service policy can come from legacy flat fields or nested policy blocks in [`kra
 
 Purpose: stable operational commands and developer tooling.
 
-Primary entrypoint: [`krab_cli/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/tooling/krab_cli/src/main.rs)
+Primary entrypoint: [`krab_cli/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/tooling/krab_cli/src/main.rs)
 
 Command groups include:
 

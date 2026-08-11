@@ -2,14 +2,14 @@
 
 ## Purpose
 
-[`krab_client`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs) hydrates server-rendered islands in the browser via WASM.
+[`krab_client`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs) hydrates server-rendered islands in the browser via WASM.
 
 ## Hydration execution flow
 
-1. Entry point: [`hydrate()`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs)
+1. Entry point: [`hydrate()`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs)
 2. Discover islands via `data-island` attributes.
 3. Resolve island factory from inventory.
-4. Build virtual node and reconcile with existing DOM via [`hydrate_recursive()`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs)
+4. Build virtual node and reconcile with existing DOM via [`hydrate_recursive()`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs)
 
 Reconciliation model:
 
@@ -18,9 +18,9 @@ Reconciliation model:
 
 ## Resilience controls
 
-- Boundary panic capture: [`catch_unwind(AssertUnwindSafe(..))`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs)
-- Structured diagnostics helper: [`log_hydration_diagnostic()`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs)
-- Fallible DOM construction: [`create_dom_node()`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs) returns `Option<WebNode>`
+- Boundary panic capture: [`catch_unwind(AssertUnwindSafe(..))`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs)
+- Structured diagnostics helper: [`log_hydration_diagnostic()`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs)
+- Fallible DOM construction: [`create_dom_node()`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs) returns `Option<WebNode>`
 - Graceful fallback rendering for failed islands.
 
 Failure handling policy:

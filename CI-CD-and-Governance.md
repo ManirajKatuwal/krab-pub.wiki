@@ -2,11 +2,11 @@
 
 ## Core workflows
 
-- [`.github/workflows/ops-hardening.yaml`](https://github.com/ManirajKatuwal/krab/blob/main/.github/workflows/ops-hardening.yaml)
-- [`.github/workflows/dependency-security.yaml`](https://github.com/ManirajKatuwal/krab/blob/main/.github/workflows/dependency-security.yaml)
-- [`.github/workflows/api-contract.yaml`](https://github.com/ManirajKatuwal/krab/blob/main/.github/workflows/api-contract.yaml)
-- [`.github/workflows/db-lifecycle.yaml`](https://github.com/ManirajKatuwal/krab/blob/main/.github/workflows/db-lifecycle.yaml)
-- [`.github/workflows/service-smoke.yaml`](https://github.com/ManirajKatuwal/krab/blob/main/.github/workflows/service-smoke.yaml)
+- [`.github/workflows/ops-hardening.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/ops-hardening.yaml)
+- [`.github/workflows/dependency-security.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/dependency-security.yaml)
+- [`.github/workflows/api-contract.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/api-contract.yaml)
+- [`.github/workflows/db-lifecycle.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/db-lifecycle.yaml)
+- [`.github/workflows/service-smoke.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/service-smoke.yaml)
 
 ## Workflow intent and gate semantics
 
@@ -32,14 +32,14 @@
 
 ## Governance artifacts
 
-- Release policy: [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab/blob/main/RELEASE_POLICY.md)
-- Dependency policy: [`deny.toml`](https://github.com/ManirajKatuwal/krab/blob/main/deny.toml)
-- Audit reports: maintainer-local `internal/audit/` (untracked, maintainer working copy only)
+- Release policy: [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/RELEASE_POLICY.md)
+- Dependency policy: [`deny.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/deny.toml)
+- Audit evidence: generated locally by `krab release certify` (not tracked in the repository)
 
 ## Policy consistency model
 
-- Release policy language in [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab/blob/main/RELEASE_POLICY.md) should match enforced CI gates.
-- Dependency policy in [`deny.toml`](https://github.com/ManirajKatuwal/krab/blob/main/deny.toml) should align with release criteria statements.
+- Release policy language in [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/RELEASE_POLICY.md) should match enforced CI gates.
+- Dependency policy in [`deny.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/deny.toml) should align with release criteria statements.
 - Governance docs should be updated whenever a gate's behavior changes.
 
 ## Gate expectations
@@ -50,7 +50,7 @@
 
 ## Promotion policy
 
-Use release channels and criteria from [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab/blob/main/RELEASE_POLICY.md) as source of truth.
+Use release channels and criteria from [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/RELEASE_POLICY.md) as source of truth.
 
 ## Change management checklist
 

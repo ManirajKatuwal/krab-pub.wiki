@@ -1,16 +1,16 @@
 # Troubleshooting Playbook
 
-> **Superseded by the public doc [docs/guides/troubleshooting.md](https://github.com/ManirajKatuwal/krab/blob/main/docs/guides/troubleshooting.md) — update the public page, not this one.**
+> **Canonical version:** [docs/guides/troubleshooting.md](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/guides/troubleshooting.md) — if this page and the doc ever differ, the doc is authoritative.
 
 ## Triage matrix
 
 | Symptom | Likely layer | First file to inspect |
 |---|---|---|
-| Hydration fallback alert | Client/macros | [`krab_client/src/lib.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs) |
-| Route returns unexpected 404/500 | Service router | [`service_frontend/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_frontend/src/main.rs) + generated route registration ([`build.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_frontend/build.rs)) |
-| Ready fails but health passes | Service dependency | [`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_users/src/main.rs) |
-| Contract gate CI fails | CLI/workflow | [`krab_cli/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/tooling/krab_cli/src/main.rs) |
-| DB lifecycle gate fails | DB governance | [`krab_core/src/db.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/db.rs) |
+| Hydration fallback alert | Client/macros | [`krab_client/src/lib.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs) |
+| Route returns unexpected 404/500 | Service router | [`service_frontend/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend/src/main.rs) + generated route registration ([`build.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend/build.rs)) |
+| Ready fails but health passes | Service dependency | [`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/src/main.rs) |
+| Contract gate CI fails | CLI/workflow | [`krab_cli/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/tooling/krab_cli/src/main.rs) |
+| DB lifecycle gate fails | DB governance | [`krab_core/src/db/`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/db/) |
 
 ## Hydration issues
 
@@ -21,17 +21,17 @@ Symptoms:
 
 Checks:
 
-1. Inspect browser console for hydration diagnostics from [`krab_client/src/lib.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs).
+1. Inspect browser console for hydration diagnostics from [`krab_client/src/lib.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs).
 2. Confirm island props are valid JSON and schema-compatible.
-3. Verify island registration path in [`krab_macros/src/lib.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_macros/src/lib.rs).
+3. Verify island registration path in [`krab_macros/src/lib.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_macros/src/lib.rs).
 
 ## Service startup failures
 
 Checks:
 
-1. Validate environment via [`.env.example`](https://github.com/ManirajKatuwal/krab/blob/main/.env.example).
+1. Validate environment via [`.env.example`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.env.example).
 2. Confirm DB connectivity and driver settings.
-3. Check orchestrator healthcheck and restart policy in [`krab.toml`](https://github.com/ManirajKatuwal/krab/blob/main/krab.toml).
+3. Check orchestrator healthcheck and restart policy in [`krab.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/krab.toml).
 
 Deep checks:
 
@@ -43,9 +43,9 @@ Deep checks:
 
 Checks:
 
-1. Identify failing workflow in [`.github/workflows/`](https://github.com/ManirajKatuwal/krab/blob/main/.github/workflows).
+1. Identify failing workflow in [`.github/workflows/`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows).
 2. Re-run equivalent local command (check/test/deny/contract command).
-3. Review policy constraints in [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab/blob/main/RELEASE_POLICY.md) and [`deny.toml`](https://github.com/ManirajKatuwal/krab/blob/main/deny.toml).
+3. Review policy constraints in [`RELEASE_POLICY.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/RELEASE_POLICY.md) and [`deny.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/deny.toml).
 
 Workflow-specific hints:
 

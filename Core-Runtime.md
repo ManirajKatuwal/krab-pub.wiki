@@ -1,10 +1,10 @@
 # Core Runtime (`krab_core`)
 
-> **Superseded by the public doc [docs/architecture/core_runtime.md](https://github.com/ManirajKatuwal/krab/blob/main/docs/architecture/core_runtime.md) — update the public page, not this one.**
+> **Canonical version:** [docs/architecture/core_runtime.md](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/architecture/core_runtime.md) — if this page and the doc ever differ, the doc is authoritative.
 
 ## Scope and responsibility
 
-[`krab_core`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/lib.rs) is the platform contract layer for all runtime crates and services. It defines:
+[`krab_core`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/lib.rs) is the platform contract layer for all runtime crates and services. It defines:
 
 - configuration loading and validation semantics
 - shared HTTP middleware and response contracts
@@ -20,7 +20,7 @@ Think of this crate as the "operating system" for the framework.
 
 ### 1) Configuration and environment policy
 
-Primary file: [`krab_core/src/config.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/config.rs)
+Primary file: [`krab_core/src/config.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/config.rs)
 
 Responsibilities:
 
@@ -42,7 +42,7 @@ Extension pattern:
 
 ### 2) HTTP runtime and middleware composition
 
-Primary file: [`krab_core/src/http.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/http.rs)
+Primary file: [`krab_core/src/http.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/http.rs)
 
 Responsibilities:
 
@@ -63,7 +63,7 @@ Operational outputs:
 
 ### 3) Database connectivity and governance
 
-Primary module: [`krab_core/src/db/`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/db/) (`mod.rs`, `driver.rs`, `postgres.rs`)
+Primary module: [`krab_core/src/db/`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/db/) (`mod.rs`, `driver.rs`, `postgres.rs`)
 
 Responsibilities:
 
@@ -80,7 +80,7 @@ Governance invariants:
 
 ### 4) Resilience primitives
 
-Primary file: [`krab_core/src/resilience.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/resilience.rs)
+Primary file: [`krab_core/src/resilience.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/resilience.rs)
 
 Responsibilities:
 
@@ -93,7 +93,7 @@ Usage model:
 
 ### 5) Telemetry bootstrap
 
-Primary file: [`krab_core/src/telemetry.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/telemetry.rs)
+Primary file: [`krab_core/src/telemetry.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/telemetry.rs)
 
 Responsibilities:
 
@@ -102,7 +102,7 @@ Responsibilities:
 
 ### 6) Signal/reactivity primitives
 
-Primary file: [`krab_core/src/signal.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_core/src/signal.rs)
+Primary file: [`krab_core/src/signal.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/signal.rs)
 
 Responsibilities:
 
@@ -114,15 +114,15 @@ Responsibilities:
 
 Used directly by:
 
-- [`service_auth/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_auth/src/main.rs)
-- [`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_users/src/main.rs)
-- [`service_frontend/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_frontend/src/main.rs)
-- [`krab_orchestrator/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/tooling/krab_orchestrator/src/main.rs)
+- [`service_auth/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_auth/src/main.rs)
+- [`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/src/main.rs)
+- [`service_frontend/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend/src/main.rs)
+- [`krab_orchestrator/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/tooling/krab_orchestrator/src/main.rs)
 
 Depends conceptually with:
 
-- client hydration runtime: [12_client_hydration.md](Client-Hydration)
-- governance policy: [21_ci_cd_and_governance.md](CI-CD-and-Governance)
+- client hydration runtime: [Client Hydration](Client-Hydration)
+- governance policy: [CI/CD and Governance](CI-CD-and-Governance)
 
 ---
 
@@ -137,6 +137,6 @@ Before merging any `krab_core` change:
 
 ## Related docs
 
-- [`docs/security.md`](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/security.md)
-- [`docs/database.md`](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/database.md)
-- [21_ci_cd_and_governance.md](CI-CD-and-Governance)
+- [`docs/security.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/security.md)
+- [`docs/database.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/database.md)
+- [CI/CD and Governance](CI-CD-and-Governance)

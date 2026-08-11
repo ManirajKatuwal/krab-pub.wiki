@@ -2,12 +2,12 @@
 
 ## Purpose
 
-[`krab_macros`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_macros/src/lib.rs) contains compile-time transforms for Krab view syntax and island generation.
+[`krab_macros`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_macros/src/lib.rs) contains compile-time transforms for Krab view syntax and island generation.
 
 ## Main macros
 
-- [`view!`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_macros/src/lib.rs): declarative HTML-like syntax to `krab_core::Node`
-- [`#[island]`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_macros/src/lib.rs): generates server/client dual behavior and hydration registration
+- [`view!`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_macros/src/lib.rs): declarative HTML-like syntax to `krab_core::Node`
+- [`#[island]`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_macros/src/lib.rs): generates server/client dual behavior and hydration registration
 
 ## Island generation model
 
@@ -43,4 +43,4 @@ When extending macro output:
 
 ## Related runtime
 
-- Hydration consumer: [`krab_client/src/lib.rs`](https://github.com/ManirajKatuwal/krab/blob/main/crates/framework/krab_client/src/lib.rs)
+- Hydration consumer: [`krab_client/src/lib.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs)

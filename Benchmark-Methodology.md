@@ -81,7 +81,7 @@ Benchmarks are automated using the `scripts/nft_benchmark_runner.py` tool.
     KRAB_RATE_LIMIT_REFILL_PER_SEC=2000 KRAB_RATE_LIMIT_CAPACITY=4000 cargo run -p service_frontend
     ```
 
-2.  Start any other target frameworks on their configured ports (see [`benchmarks/benchmark_config.json`](https://github.com/ManirajKatuwal/krab/blob/main/benchmarks/benchmark_config.json)).
+2.  Start any other target frameworks on their configured ports (see [`benchmarks/benchmark_config.json`](https://github.com/ManirajKatuwal/krab-pub/blob/main/benchmarks/benchmark_config.json)).
 
 3.  Execute the runner:
     ```bash
@@ -89,12 +89,12 @@ Benchmarks are automated using the `scripts/nft_benchmark_runner.py` tool.
     ```
     If `KRAB_RATE_LIMIT_REFILL_PER_SEC`/`KRAB_RATE_LIMIT_CAPACITY` are not set when `krab` is a target, the runner will print a warning with the recommended values.
 
-4.  Results are generated in [`benchmarks/external_results.json`](https://github.com/ManirajKatuwal/krab/blob/main/benchmarks/external_results.json) and `external_summary.md`.
+4.  Results are generated in [`benchmarks/external_results.json`](https://github.com/ManirajKatuwal/krab-pub/blob/main/benchmarks/external_results.json) and `external_summary.md`.
 
 ## Artifacts
 
-Benchmark data is stored in the [`benchmarks/`](https://github.com/ManirajKatuwal/krab/blob/main/benchmarks) directory:
+Benchmark data is stored in the [`benchmarks/`](https://github.com/ManirajKatuwal/krab-pub/blob/main/benchmarks) directory:
 
-*   [`external_results.json`](https://github.com/ManirajKatuwal/krab/blob/main/benchmarks/external_results.json): Raw metrics for every run.
-*   [`trend_history.csv`](https://github.com/ManirajKatuwal/krab/blob/main/benchmarks/trend_history.csv): Historical data for trend analysis.
-*   [`external_summary.md`](https://github.com/ManirajKatuwal/krab/blob/main/benchmarks/external_summary.md): A human-readable summary of the latest run.
+*   [`external_results.json`](https://github.com/ManirajKatuwal/krab-pub/blob/main/benchmarks/external_results.json): Raw metrics for every run.
+*   [`trend_history.csv`](https://github.com/ManirajKatuwal/krab-pub/blob/main/benchmarks/trend_history.csv): Historical data for trend analysis.
+*   [`external_summary.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/benchmarks/external_summary.md): A human-readable summary of the latest run.

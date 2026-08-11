@@ -14,8 +14,8 @@ Developers who want to install Krab locally, run services, and start building fe
 ## Install / Clone
 
 ```bash
-git clone <your-krab-repo-url>
-cd krab
+git clone https://github.com/ManirajKatuwal/krab-pub.git
+cd krab-pub
 ```
 
 Copy environment template:
@@ -67,7 +67,7 @@ cargo run -p krab_cli -- gen service my_graphql_service --type graphql
 
 ## Run orchestrator
 
-Use [`krab.toml`](https://github.com/ManirajKatuwal/krab/blob/main/krab.toml) and run:
+Use [`krab.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/krab.toml) and run:
 
 ```bash
 cargo run --bin krab_orchestrator
@@ -89,9 +89,9 @@ Open frontend:
 
 ## Next steps
 
-1. Read [02_architecture_map.md](Architecture-Map)
-2. Follow [03_dev_workflows.md](Development-Workflows)
+1. Read the [Architecture Map](Architecture-Map)
+2. Follow the [Development Workflows](Development-Workflows)
 3. Review service-specific pages:
-   - [30_service_auth.md](Service-Auth)
-   - [31_service_users.md](Service-Users)
-   - [32_service_frontend.md](Service-Frontend)
+   - [Service Auth](Service-Auth)
+   - [Service Users](Service-Users)
+   - [Service Frontend](Service-Frontend)

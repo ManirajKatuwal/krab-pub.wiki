@@ -29,7 +29,7 @@ This page contains the latest benchmark results for the Krab framework. The data
 
 ## Historical Trends
 
-You can view historical performance trends in the [trend history CSV](https://github.com/ManirajKatuwal/krab/blob/main/benchmarks/trend_history.csv).
+You can view historical performance trends in the [trend history CSV](https://github.com/ManirajKatuwal/krab-pub/blob/main/benchmarks/trend_history.csv).
 
 ## How to Reproduce
 

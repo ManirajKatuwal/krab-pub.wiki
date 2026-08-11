@@ -2,7 +2,7 @@
 
 ## Role
 
-[`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_users/src/main.rs) serves user-domain APIs and GraphQL contracts with tenant-aware data access.
+[`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/src/main.rs) serves user-domain APIs and GraphQL contracts with tenant-aware data access.
 
 ## Responsibilities
 
@@ -27,12 +27,12 @@ Versioned API surface:
 
 Contract assets and checks:
 
-- baseline schema: [`service_users/contracts/graphql_schema_v1.graphql`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_users/contracts/graphql_schema_v1.graphql)
-- contract tests in [`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_users/src/main.rs)
+- baseline schema: [`service_users/contracts/graphql_schema_v1.graphql`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/contracts/graphql_schema_v1.graphql)
+- contract tests in [`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/src/main.rs)
 
 ## Contract assets
 
-- GraphQL baseline schema: [`service_users/contracts/graphql_schema_v1.graphql`](https://github.com/ManirajKatuwal/krab/blob/main/services/service_users/contracts/graphql_schema_v1.graphql)
+- GraphQL baseline schema: [`service_users/contracts/graphql_schema_v1.graphql`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/contracts/graphql_schema_v1.graphql)
 
 ## Operational notes
 
@@ -55,5 +55,5 @@ When changing GraphQL contracts:
 
 ## Related references
 
-- [`docs/database.md`](https://github.com/ManirajKatuwal/krab/blob/main/docs/reference/database.md)
-- [21_ci_cd_and_governance.md](CI-CD-and-Governance)
+- [`docs/database.md`](https://github.com/ManirajKatuwal/krab-pub/blob/main/docs/reference/database.md)
+- [CI/CD and Governance](CI-CD-and-Governance)
