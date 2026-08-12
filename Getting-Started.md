@@ -78,14 +78,14 @@ cargo run --bin krab_orchestrator
 Check service health endpoints:
 
 ```bash
-curl -sf http://127.0.0.1:3001/health
-curl -sf http://127.0.0.1:3002/health
-curl -sf http://127.0.0.1:3000/health
+curl -sf http://127.0.0.1:3001/health   # service_auth
+curl -sf http://127.0.0.1:3002/health   # service_users
+curl -sf http://127.0.0.1:3000/health   # service_frontend
 ```
 
 Open frontend:
 
-- `http://127.0.0.1:3002`
+- `http://127.0.0.1:3000`
 
 ## Next steps
 
