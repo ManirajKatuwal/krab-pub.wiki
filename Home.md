@@ -47,6 +47,7 @@ Welcome to the developer wiki for **Krab**, a full-stack Rust web framework: ser
 | Auth service runtime/contracts | [Service Auth](Service-Auth) |
 | Users service runtime/contracts | [Service Users](Service-Users) |
 | Frontend service SSR/cache/islands | [Service Frontend](Service-Frontend) |
+| Split-topology reference service | [Service Users Split](Service-Users-Split) |
 | Incidents/debug/triage | [Troubleshooting Playbook](Troubleshooting-Playbook) |
 
 ## Benchmarks

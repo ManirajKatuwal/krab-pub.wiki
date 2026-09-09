@@ -23,14 +23,14 @@ Fourteen, all under [`.github/workflows/`](https://github.com/ManirajKatuwal/kra
 | Workflow | Enforces |
 |---|---|
 | [`ops-hardening.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/ops-hardening.yaml) | layout, version pinning, fmt, clippy `-D warnings`, rustdoc, `cargo-deny`, publish dry-run, release certify |
-| [`generated-project.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/generated-project.yaml) | `krab new` output builds, tests, and lints — all four templates |
+| [`generated-project.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/generated-project.yaml) | `krab new` output builds, tests, and lints — all five templates (`default`, `saas`, `edge-ssr`, `event-stream`, `fullstack`; `fullstack` is *new in 0.5.0*) |
 | [`reference-app.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/reference-app.yaml) | `islands_rpc` on native and `wasm32`, plus browser suites in headless Chrome |
 | [`dependency-security.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/dependency-security.yaml) | `cargo-audit`, SBOM |
 | [`api-contract.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/api-contract.yaml) | contract check, protocol parity, protocol matrix |
 | [`db-lifecycle.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/db-lifecycle.yaml) | migration lifecycle, rollback sim, drift, rehearsal evidence |
 | [`e2e-depth.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/e2e-depth.yaml) | multi-service E2E via docker-compose |
-| [`nft.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/nft.yaml) | load and non-functional gates against `benchmarks/thresholds.json` |
-| [`topology-matrix.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/topology-matrix.yaml) | single vs split topology |
+| [`nft.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/nft.yaml) | load and non-functional gates against `benchmarks/thresholds.json`, plus (*new in 0.5.0*) multi-replica shared-state validation of the per-IP auth-failure counter |
+| [`topology-matrix.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/topology-matrix.yaml) | single vs split topology — *new in 0.5.0*, the legs now take different assertion paths on the env the workflow sets, rather than running byte-identical code |
 | [`streaming-slo-gate.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/streaming-slo-gate.yaml) | streaming SLO thresholds |
 | [`wasm-size.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/wasm-size.yaml) | WASM bundle size budget |
 | [`release-attestation.yaml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/.github/workflows/release-attestation.yaml) | provenance hashes, certification bundle |
@@ -53,6 +53,10 @@ Fourteen, all under [`.github/workflows/`](https://github.com/ManirajKatuwal/kra
 
 - validates migration lifecycle, rollback, and drift checks.
 - intended to enforce migration governance policy under CI.
+- *new in 0.5.0*: runs `krab_core`'s `db_tests` against the job's
+  Postgres service with `KRAB_REQUIRE_DB_TESTS=1`, so a skipped test is a
+  failure rather than a silent green. `ops-hardening.yaml`'s per-driver steps
+  are compile-isolation checks only.
 
 ### Service smoke
 
@@ -81,11 +85,16 @@ containerised or local run and recorded in the release checklist:
 - service smoke including users runtime readiness
 - `cargo publish --workspace --dry-run`
 
-Two traps when reproducing these outside Actions:
+Three traps when reproducing these outside Actions:
 
 - `cargo test --workspace` proves little. `krab_core` has no default features, so
   it compiles a fraction of the surface — `cargo test -p krab_core --all-features`
   is the run that matters.
+- `krab db rehearsal` needs a reachable database and `KRAB_REQUIRE_DB_TESTS=1`.
+  *New in 0.5.0*, it writes no evidence file when the rehearsal does not
+  run; it used to record `rollback_rehearsal: ok` for a rehearsal that had
+  skipped for want of a database. An absent evidence file is the honest outcome,
+  not a tooling failure.
 - Run the publish dry-run on the host, not in a Linux container mounted onto a
   Windows checkout. `cargo publish` refuses a dirty tree, and Linux git reads a
   CRLF working tree against an LF index as ~155 modified files.

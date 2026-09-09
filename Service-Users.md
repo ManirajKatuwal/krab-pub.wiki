@@ -17,8 +17,8 @@ Operational routes:
 
 - `/health`
 - `/ready`
-- `/metrics`
-- `/metrics/prometheus`
+- `/metrics` — *new in 0.5.0*: authenticated unless `KRAB_METRICS_PUBLIC=true`
+- `/metrics/prometheus` — same
 
 Versioned API surface:
 

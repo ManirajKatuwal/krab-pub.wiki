@@ -23,6 +23,7 @@
 - [Service Auth](Service-Auth)
 - [Service Users](Service-Users)
 - [Service Frontend](Service-Frontend)
+- [Service Users Split](Service-Users-Split)
 
 **Operations**
 

@@ -9,6 +9,8 @@
 | Hydration fallback alert | Client/macros | [`krab_client/src/lib.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_client/src/lib.rs) |
 | Route returns unexpected 404/500 | Service router | [`service_frontend/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend/src/main.rs) + generated route registration ([`build.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend/build.rs)) |
 | Ready fails but health passes | Service dependency | [`service_users/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/src/main.rs) |
+| Readiness probe times out on a service that is running fine | Service identity | an ambient `KRAB_PORT` overriding the per-service default — pin [`krab.toml`](https://github.com/ManirajKatuwal/krab-pub/blob/main/krab.toml) `[services.X].port` (*new in 0.5.0*) |
+| Health and ready green, every API route 500 | Router assembly | a router missing `apply_common_http_layers`, which is what inserts `AuthContext` |
 | Contract gate CI fails | CLI/workflow | [`krab_cli/src/main.rs`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/tooling/krab_cli/src/main.rs) |
 | DB lifecycle gate fails | DB governance | [`krab_core/src/db/`](https://github.com/ManirajKatuwal/krab-pub/blob/main/crates/framework/krab_core/src/db/) |
 

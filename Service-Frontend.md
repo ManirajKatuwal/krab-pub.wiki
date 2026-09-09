@@ -17,8 +17,8 @@ Operational routes:
 
 - `/health`
 - `/ready`
-- `/metrics`
-- `/metrics/prometheus`
+- `/metrics` — *new in 0.5.0*: authenticated unless `KRAB_METRICS_PUBLIC=true`
+- `/metrics/prometheus` — same
 
 Application routes include:
 
@@ -37,11 +37,18 @@ Behavioral contract:
 - ISR routes should not be served from distributed cache path.
 - distributed cache routes should avoid ISR revalidation semantics.
 - cache/debug headers should communicate path decisions (`x-cache`, `x-isr-state`).
+- *new in 0.5.0*: ISR keys and revalidation carry the locale dimension,
+  so one locale cannot poison another or be overwritten by an English
+  revalidation. `@` and `%` are escaped in both the path and the locale, so a
+  request path containing `@` cannot be read as a locale suffix. Entries cached
+  under the old key format miss once after the upgrade.
 
 ## Operational notes
 
 - exposes `/health`, `/ready`, and metrics endpoints
 - CI smoke validates runtime availability
+- *new in 0.5.0*: request-path `spawn_blocking` failures map to 500
+  responses instead of panicking a worker thread
 
 ## Extension checklist
 
