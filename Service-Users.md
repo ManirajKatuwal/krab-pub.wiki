@@ -25,6 +25,15 @@ Versioned API surface:
 - GraphQL endpoint under `/api/v1`
 - admin/tenant-sensitive paths enforced by auth + context checks
 
+*New in 0.6.0:* `service_frontend` serves
+authenticated `GET /api/users/{id}` and `POST /api/users` through its
+users-contract adapter (in-process or remote REST, chosen by the topology). In a
+distributed topology the frontend forwards the **caller's** `Authorization` to
+this service, via the new `UsersServiceContract::get_user_on_behalf_of(id,
+authorization)` (which defaults to `get_user`), rather than its own
+`KRAB_FRONTEND_DOWNSTREAM_BEARER_TOKEN` — so `/api/users/me` resolves to the
+caller, not the frontend's service account.
+
 Contract assets and checks:
 
 - baseline schema: [`service_users/contracts/graphql_schema_v1.graphql`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_users/contracts/graphql_schema_v1.graphql)

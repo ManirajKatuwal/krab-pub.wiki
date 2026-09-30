@@ -26,6 +26,13 @@ cp .env.example .env
 
 Edit `.env` for your local setup (DB/auth values).
 
+*New in 0.6.0:* `krab doctor` and `krab env-check` load
+`./.env` before evaluating the environment policy (values already in the process
+environment win; the file and variable count are reported on stderr). In 0.5.0
+they read the process environment only, so export the variables — for a fresh
+`krab new` project, at least `KRAB_AUTH_MODE=static` — before running
+`krab doctor --strict`.
+
 ## Build workspace
 
 ```bash
@@ -58,17 +65,41 @@ Run this way, each binary takes its own default port only while `KRAB_PORT` is
 unset — one exported `KRAB_PORT` moves all of them onto the same port. Under the
 orchestrator the port and name are pinned per service instead (*new in 0.5.0*, see below).
 
+## Build the frontend's browser bundle
+
+Islands only come alive once a WASM bundle built from **the crate that defines
+them** is served under `/pkg/`.
+
+*New in 0.6.0:* the reference frontend's islands live in
+[`services/service_frontend_islands`](https://github.com/ManirajKatuwal/krab-pub/blob/main/services/service_frontend_islands/Cargo.toml),
+which is also its browser bundle (`/pkg/service_frontend_islands.js`):
+
+```bash
+wasm-pack build services/service_frontend_islands --release --target web --out-dir ../../dist/pkg -- --features web
+# or, reading the same settings from krab.toml:
+cargo run -p krab_cli -- build --target client --release
+```
+
+Serve the whole `pkg/` directory, including `pkg/snippets/` — `krab_client`'s
+per-island panic isolation ships there as a JS snippet, and a bundle served
+without it fails to load. In 0.5.0 the bundle is `krab_client` itself, carrying
+the `demo-islands` feature; `krab_client` 0.6.0 contains no islands, so loading
+`/pkg/krab_client.js` on its own hydrates nothing.
+
 ## Create a new service
 
 Use the CLI to scaffold a new service:
 
 ```bash
-# REST service (default)
+# REST service
 cargo run -p krab_cli -- gen service my_service --type rest
 
 # GraphQL service
 cargo run -p krab_cli -- gen service my_graphql_service --type graphql
 ```
+
+`--type` is required. See [Orchestrator and CLI](Orchestrator-and-CLI#service-generation)
+for the other types and flags.
 
 ## Run orchestrator
 
@@ -103,6 +134,8 @@ common governance layers, so a service that fails to apply them answers
 Open frontend:
 
 - `http://127.0.0.1:3000`
+- `http://127.0.0.1:3000/streaming` — progressive streaming SSR demo
+  (*new in 0.6.0*)
 
 ## Next steps
 
